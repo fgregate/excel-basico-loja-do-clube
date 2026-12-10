@@ -22,6 +22,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
+body { height: 100vh; overflow: hidden; }
 body {
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--texto);
@@ -68,7 +69,7 @@ kbd { background: #fff; border: 1px solid #c9c9c9; border-bottom-width: 2px; bor
 .btn-mini { font-size: 12px; padding: 5px 9px; border-radius: 6px; }
 
 /* ---------------- CAMPO ---------------- */
-.campo { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; padding: 12px; min-height: 0; }
+.campo { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: minmax(0, 1fr); gap: 12px; padding: 12px; min-height: 0; }
 
 .area-planilha {
   background: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.35);
@@ -152,15 +153,15 @@ kbd { background: #fff; border: 1px solid #c9c9c9; border-bottom-width: 2px; bor
 .area-missoes { display: flex; flex-direction: column; min-height: 0; color: #fff; }
 .missoes-topo h2 { font-family: var(--placar); font-size: 26px; margin: 0; letter-spacing: .5px; }
 .missoes-topo p { margin: 2px 0 10px; font-size: 13px; color: #cfe5d8; }
-.missoes { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; padding-bottom: 10px; }
-.missao { background: #fff; color: var(--texto); border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,.3); overflow: hidden; border: 2px solid transparent; }
+.missoes { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 6px; padding-bottom: 16px; scrollbar-color: #8fb8a2 transparent; }
+.missao { flex: none; background: #fff; color: var(--texto); border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,.3); overflow: hidden; border: 2px solid transparent; }
 .missao.aberta { border-color: var(--ouro); }
 .missao.completa { border-color: var(--ok); }
 .missao-cab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; background: none; border: 0; width: 100%; text-align: left; font: inherit; color: inherit; }
 .missao-icone { font-size: 22px; width: 36px; height: 36px; display: grid; place-items: center; background: #f2f6f3; border-radius: 8px; flex: none; }
 .missao.completa .missao-icone { background: var(--ok-fundo); }
 .missao-info { flex: 1; min-width: 0; }
-.missao-titulo { font-weight: 700; font-size: 14.5px; display: flex; gap: 6px; align-items: center; }
+.missao-titulo { font-weight: 700; font-size: 14.5px; display: flex; gap: 4px 6px; align-items: center; flex-wrap: wrap; line-height: 1.25; }
 .tag { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 10px; background: #e7efe9; color: var(--excel); white-space: nowrap; }
 .barra { height: 6px; background: #e6ebe8; border-radius: 4px; margin-top: 6px; overflow: hidden; }
 .barra > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #39b56b, var(--ok)); transition: width .5s ease; }
@@ -209,7 +210,33 @@ kbd { background: #fff; border: 1px solid #c9c9c9; border-bottom-width: 2px; bor
 .confete { position: fixed; inset: 0; pointer-events: none; z-index: 95; width: 100%; height: 100%; }
 .toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: #1d1d1d; color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 120; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.4); animation: entra .3s ease; }
 
+/* ---------------- BLOCOS ---------------- */
+.blocos-titulo { font-weight: 700; font-size: 13px; margin: 2px 0 6px; }
+.blocos-titulo span { font-weight: 500; color: var(--suave); font-size: 12px; margin-left: 4px; }
+.blocos { display: flex; flex-wrap: wrap; gap: 6px; }
+.blocos-controle { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; padding-bottom: 8px; border-bottom: 1px dashed #dfe6e1; }
+.bloco {
+  font: 600 13px var(--mono); border: 1px solid #c9d6ce; border-bottom-width: 3px; background: #fff; color: #1f2328;
+  border-radius: 7px; padding: 5px 9px; cursor: grab; transition: transform .08s, box-shadow .08s;
+}
+.bloco:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+.bloco:active { transform: translateY(1px); cursor: grabbing; }
+.bloco.func { background: #e3f3e9; border-color: #7cc49b; color: #0b5a32; }
+.bloco.ref { background: #e8f0fe; border-color: #8fb3f3; color: #1849a9; }
+.bloco.op { background: #f1f1f1; border-color: #bdbdbd; min-width: 34px; }
+.bloco.texto { background: #fff3df; border-color: #f0bf6a; color: #8a4b00; }
+.bloco.valor { background: #f3e8ff; border-color: #c39af0; color: #5b21b6; }
+.bloco.ctrl { font-family: Inter, sans-serif; font-size: 12px; cursor: pointer; }
+.bloco.ctrl.ok { background: var(--ok); border-color: #157a42; color: #fff; }
+.ver-pronta { margin-left: auto; }
+.pronta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.pronta small { color: var(--suave); }
+.bloco.pronto { background: #fffbe6; border-color: var(--ouro-escuro); }
+.editor-celula.bloco-entrou { animation: entrou .35s ease; }
+@keyframes entrou { 30% { box-shadow: 0 0 0 4px rgba(255, 204, 51, .8); } }
+
 @media (max-width: 1180px) {
+  body { height: auto; overflow: auto; }
   .campo { grid-template-columns: 1fr; }
   .area-missoes { max-height: none; }
   .placar-marca span, .jogador { display: none; }

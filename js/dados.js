@@ -80,7 +80,7 @@
      da célula + se a fórmula usa a função pedida.                    */
   const MISSOES = [
     {
-      id: "m1", icone: "✖️", titulo: "Total de cada produto", funcao: "Multiplicação", pontos: 20,
+      id: "m1", blocos: ["=", "C{r}", "*", "D{r}", "x", "+", "B{r}"], pronta: "=C{r}*D{r}", icone: "✖️", titulo: "Total de cada produto", funcao: "Multiplicação", pontos: 20,
       celulas: "E2:E11", alvo: "E2",
       pedido: "Na coluna <b>E (Total)</b>, calcule <b>Qtd × Preço</b> de cada produto.",
       aula: [
@@ -97,7 +97,7 @@
       usa: null
     },
     {
-      id: "m2", icone: "➕", titulo: "Total do mês", funcao: "SOMA", pontos: 15,
+      id: "m2", blocos: ["=SOMA(", "E2:E11", ")", "E2:E12", "C2:C11", "=E2+E3"], pronta: "=SOMA(E2:E11)", icone: "➕", titulo: "Total do mês", funcao: "SOMA", pontos: 15,
       celulas: "E12", alvo: "E12",
       pedido: "Em <b>E12</b>, some todos os totais da coluna E com a função <b>SOMA</b>.",
       aula: [
@@ -114,7 +114,7 @@
       usa: /\b(SOMA|SUM)\s*\(/i
     },
     {
-      id: "m3", icone: "🎯", titulo: "Bateu a meta?", funcao: "SE", pontos: 20,
+      id: "m3", blocos: ["=SE(", "E{r}>=500", "E{r}=>500", ";", "\"Bateu\"", "\"Não bateu\"", "Bateu", ")"], pronta: "=SE(E{r}>=500;\"Bateu\";\"Não bateu\")", icone: "🎯", titulo: "Bateu a meta?", funcao: "SE", pontos: 20,
       celulas: "F2:F11", alvo: "F2",
       pedido: "Na coluna <b>F</b>, escreva <b>\"Bateu\"</b> se o Total for <b>500 ou mais</b>; senão, <b>\"Não bateu\"</b>.",
       aula: [
@@ -131,7 +131,7 @@
       usa: /\b(SE|IF)\s*\(/i
     },
     {
-      id: "m4", icone: "🔎", titulo: "Qual a categoria?", funcao: "PROCV", pontos: 20,
+      id: "m4", blocos: ["=PROCV(", "A{r}", "B{r}", ";", "$J$2:$L$11", "J2:L11", "2", "3", "FALSO", "VERDADEIRO", ")"], pronta: "=PROCV(A{r};$J$2:$L$11;2;FALSO)", icone: "🔎", titulo: "Qual a categoria?", funcao: "PROCV", pontos: 20,
       celulas: "G2:G11", alvo: "G2",
       pedido: "Na coluna <b>G</b>, busque a <b>Categoria</b> de cada produto na tabela verde (J:L) usando <b>PROCV</b>.",
       aula: [
@@ -148,7 +148,7 @@
       usa: /\b(PROCV|VLOOKUP)\s*\(/i
     },
     {
-      id: "m5", icone: "💰", titulo: "Comissão do vendedor", funcao: "PROCV + ×", pontos: 15,
+      id: "m5", blocos: ["=E{r}*", "PROCV(", "A{r}", ";", "$J$2:$L$11", "2", "3", "FALSO", ")"], pronta: "=E{r}*PROCV(A{r};$J$2:$L$11;3;FALSO)", icone: "💰", titulo: "Comissão do vendedor", funcao: "PROCV + ×", pontos: 15,
       celulas: "H2:H11", alvo: "H2",
       pedido: "Na coluna <b>H</b>, calcule a comissão: <b>Total × % de comissão</b> (busque o % com PROCV na 3ª coluna da tabela).",
       aula: [
@@ -165,7 +165,7 @@
       usa: /\b(PROCV|VLOOKUP)\s*\(/i
     },
     {
-      id: "m6", icone: "🏆", titulo: "Bônus do vendedor", funcao: "SE + SOMA", pontos: 10,
+      id: "m6", blocos: ["=SE(", "E12>=4500", "E12=>4500", ";", "\"Bônus liberado\"", "\"Sem bônus\"", ")"], pronta: "=SE(E12>=4500;\"Bônus liberado\";\"Sem bônus\")", icone: "🏆", titulo: "Bônus do vendedor", funcao: "SE + SOMA", pontos: 10,
       celulas: "E13", alvo: "E13",
       pedido: "Em <b>E13</b>: se o Total do mês (E12) for <b>4500 ou mais</b>, escreva <b>\"Bônus liberado\"</b>; senão, <b>\"Sem bônus\"</b>.",
       aula: [

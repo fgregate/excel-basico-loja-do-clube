@@ -123,6 +123,7 @@
     mostrarVAR(a);
     const m = ALVO_MISSAO[a];
     if (m && missaoAberta !== m.id && !(opts && opts.manterMissao)) abrirMissao(m.id, true);
+    else desenharBlocos();
   }
   function mover(dc, dr) {
     const c = Math.min(COLS.length - 1, Math.max(0, COLS.indexOf(colDe(sel)) + dc));
@@ -156,8 +157,8 @@
       ed.style.left = el.offsetLeft + "px";
       ed.style.top = el.offsetTop + "px";
       ed.style.height = el.offsetHeight + "px";
-      ed.style.minWidth = Math.max(el.offsetWidth, 160) + "px";
-      ed.style.width = Math.max(el.offsetWidth, Math.min(520, (texto.length + 4) * 9)) + "px";
+      ed.style.minWidth = el.offsetWidth + "px";
+      ed.style.width = larguraEditor(el, texto) + "px";
       ed.hidden = false;
       ed.value = texto;
       $("fx").value = texto;
@@ -169,10 +170,11 @@
     atualizarAjudas();
   }
 
+  function larguraEditor(el, t) { return Math.max(el.offsetWidth, Math.min(560, t.length * 8.6 + 18)); }
   function textoEdicao() { return edit ? edit.input.value : ""; }
   function definirTexto(t, caret) {
     $("fx").value = t; $("editor").value = t;
-    if (!$("editor").hidden) $("editor").style.width = Math.max(td(edit.addr).offsetWidth, Math.min(520, (t.length + 4) * 9)) + "px";
+    if (!$("editor").hidden) $("editor").style.width = larguraEditor(td(edit.addr), t) + "px";
     const inp = edit.input; inp.focus();
     if (caret != null) inp.setSelectionRange(caret, caret);
     atualizarAjudas();
@@ -441,6 +443,14 @@
         </button>
         <div class="missao-corpo">
           <p class="pedido">${m.pedido}</p>
+          <div class="blocos-titulo">🧩 Monte com blocos <span>clique ou arraste para a célula</span></div>
+          <div class="blocos" id="bl-${m.id}"></div>
+          <div class="blocos-controle">
+            <button class="bloco ctrl" data-ctrl="apagar" title="Apagar o último bloco">⌫ Apagar</button>
+            <button class="bloco ctrl ok" data-ctrl="enter" title="Confirmar a fórmula (Enter)">✔ Confirmar</button>
+            <button class="btn btn-mini ver-pronta" data-verpronta="${m.id}">👀 Ver fórmula pronta</button>
+          </div>
+          <div class="pronta" id="pr-${m.id}" hidden></div>
           <div class="missao-botoes">
             <button class="btn btn-mini" data-ir="${m.id}">🎯 Ir para ${m.alvo}</button>
             <button class="btn btn-mini" data-aula="${m.id}">📖 Como funciona</button>
@@ -455,14 +465,25 @@
         </div>
       </article>`).join("");
 
+    $("missoes").addEventListener("dragstart", (e) => {
+      const b = e.target.closest(".bloco[data-ins], .bloco[data-pronta]"); if (!b) return;
+      e.dataTransfer.setData("text/plain", JSON.stringify({ ins: b.dataset.ins || null, pronta: b.dataset.pronta || null }));
+      e.dataTransfer.effectAllowed = "copy";
+    });
     $("missoes").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.ins != null) { inserirBloco(b.dataset.ins); return; }
+      if (b.dataset.pronta) { usarPronta(b.dataset.pronta); return; }
+      if (b.dataset.ctrl === "apagar") { apagarBloco(); return; }
+      if (b.dataset.ctrl === "enter") { if (edit) confirmar(0, 0); else mostrarToast("Monte a fórmula com os blocos primeiro."); return; }
+      if (b.dataset.verpronta) { mostrarPronta(b.dataset.verpronta); return; }
       if (b.dataset.m) { abrirMissao(missaoAberta === b.dataset.m ? null : b.dataset.m); return; }
       if (b.dataset.ir) { const m = D.MISSOES.find((x) => x.id === b.dataset.ir); if (edit) cancelar(); selecionar(m.alvo, { manterMissao: true }); $("grade-wrap").focus({ preventScroll: true }); return; }
       if (b.dataset.aula) { const el = $("aula-" + b.dataset.aula); el.hidden = !el.hidden; return; }
       if (b.dataset.dica) { darDica(b.dataset.dica); }
     });
     D.MISSOES.forEach((m) => { for (let i = 0; i < (estado.dicas[m.id] || 0); i++) mostrarDica(m, i); });
+    Object.keys(estado.prontas || {}).forEach((id) => { const pr = $("pr-" + id); if (pr) pr.hidden = false; });
   }
   function abrirMissao(id, semFoco) {
     missaoAberta = id;
@@ -473,6 +494,82 @@
     });
     if (id && !semFoco) $("m-" + id).scrollIntoView({ block: "nearest", behavior: "smooth" });
     desenharTudo();
+    desenharBlocos();
+  }
+
+  /* ------------------------------ BLOCOS ------------------------------ */
+  function linhaDaMissao(m) {
+    const alvo = edit ? edit.addr : sel;
+    const r = ALVO_MISSAO[alvo] && ALVO_MISSAO[alvo].id === m.id ? linDe(alvo) : linDe(m.alvo);
+    return r;
+  }
+  const comLinha = (t, r) => t.replace(/\{r\}/g, r);
+  function tipoBloco(t) {
+    if (/^=?[A-ZÁÉÍÓÚ]+\($/.test(t) || /^=[A-Z]\{?/.test(t) && /\($/.test(t)) return "func";
+    if (/^"/.test(t)) return "texto";
+    if (/^[;)(*+x=]$/.test(t) || t === "=") return "op";
+    if (/^(FALSO|VERDADEIRO|\d+)$/.test(t)) return "valor";
+    return "ref";
+  }
+  function desenharBlocos() {
+    if (!missaoAberta) return;
+    const m = D.MISSOES.find((x) => x.id === missaoAberta);
+    const r = linhaDaMissao(m);
+    $("bl-" + m.id).innerHTML = m.blocos.map((b) => {
+      const t = comLinha(b, r);
+      return `<button class="bloco ${tipoBloco(t)}" draggable="true" data-ins="${esc(t)}" title="Clique para inserir na célula">${esc(t)}</button>`;
+    }).join("");
+    const pr = $("pr-" + m.id);
+    if (!pr.hidden) pr.innerHTML = `<button class="bloco pronto" draggable="true" data-pronta="${m.id}" title="Coloca a fórmula inteira na célula">${esc(comLinha(m.pronta, r))}</button><small>vale como dica usada</small>`;
+  }
+  function alvoDosBlocos() {
+    if (edit) return edit.addr;
+    if (!ehFixa(sel)) return sel;
+    const m = D.MISSOES.find((x) => x.id === missaoAberta);
+    return m ? m.alvo : null;
+  }
+  let ultimoBloco = null;
+  function inserirBloco(txt, alvo) {
+    alvo = alvo || alvoDosBlocos();
+    if (!alvo || ehFixa(alvo)) { mostrarToast("Selecione uma célula amarela primeiro."); return; }
+    if (!edit || edit.addr !== alvo) {
+      if (edit) confirmar(0, 0);
+      selecionar(alvo, { manterMissao: true, semScroll: true });
+      iniciarEdicao(txt.startsWith("=") ? "" : sheet.getRaw(alvo));
+    }
+    const t = textoEdicao();
+    const pos = edit.input.selectionStart == null ? t.length : edit.input.selectionStart;
+    // começou com "=" mas a fórmula já tem "=": não duplica
+    const ins = txt.startsWith("=") && t.startsWith("=") && pos > 0 ? txt.slice(1) : txt;
+    ultimoBloco = { texto: ins, fim: pos + ins.length };
+    definirTexto(t.slice(0, pos) + ins + t.slice(pos), pos + ins.length);
+    ultimaRef = null;
+    const ed = $("editor"); ed.classList.remove("bloco-entrou"); void ed.offsetWidth; ed.classList.add("bloco-entrou");
+  }
+  function apagarBloco() {
+    if (!edit) return;
+    const t = textoEdicao(); const pos = edit.input.selectionStart;
+    if (ultimoBloco && pos === ultimoBloco.fim && t.slice(0, pos).endsWith(ultimoBloco.texto)) {
+      const ini = pos - ultimoBloco.texto.length; ultimoBloco = null;
+      definirTexto(t.slice(0, ini) + t.slice(pos), ini); return;
+    }
+    if (pos > 0) definirTexto(t.slice(0, pos - 1) + t.slice(pos), pos - 1);
+  }
+  function mostrarPronta(id) {
+    const pr = $("pr-" + id);
+    pr.hidden = false;
+    if (!estado.prontas) estado.prontas = {};
+    estado.prontas[id] = 1; salvar();
+    desenharBlocos();
+  }
+  function usarPronta(id, alvo) {
+    const m = D.MISSOES.find((x) => x.id === id);
+    alvo = alvo || alvoDosBlocos();
+    if (!alvo || !ALVO_MISSAO[alvo] || ALVO_MISSAO[alvo].id !== id) alvo = m.alvo;
+    if (edit) cancelar();
+    selecionar(alvo, { manterMissao: true, semScroll: true });
+    iniciarEdicao(comLinha(m.pronta, linDe(alvo)));
+    confirmar(0, 0);
   }
   function darDica(id) {
     const m = D.MISSOES.find((x) => x.id === id);
@@ -578,7 +675,7 @@
       nome: estado.nome, turma: estado.turma, apelido: "—",
       nota: correcao.nota, tempoTotal: mmss(tempoDecorrido()),
       etapas: { E1: pts("m1"), E2: pts("m2"), E3: pts("m3"), E4: pts("m4"), E5: pts("m5"), Bonus: pts("m6") },
-      vars: Object.values(estado.dicas).reduce((s, x) => s + x, 0),
+      vars: Object.values(estado.dicas).reduce((s, x) => s + x, 0) + Object.keys(estado.prontas || {}).length,
       tentativas: estado.tentativas,
       formulaEtapa6: ["E2", "E12", "F2", "G2", "H2", "E13"].map((a) => `${a}: ${sheet.getRaw(a) || "(vazio)"}`).join(" | ")
     };
@@ -645,6 +742,24 @@
         for (let r = linDe(preenchendo.origem) + 1; r <= preenchendo.ate; r++) td(colDe(preenchendo.origem) + r).classList.add("preenchendo");
       }
     });
+    wrap.addEventListener("dragover", (e) => { if (e.target.closest("td")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+    wrap.addEventListener("drop", (e) => {
+      const cel = e.target.closest("td"); if (!cel) return;
+      e.preventDefault();
+      let d = {}; try { d = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (x) { return; }
+      const a = cel.dataset.a;
+      if (ehFixa(a)) { avisoFixa(); return; }
+      if (d.pronta) usarPronta(d.pronta, a); else if (d.ins != null) inserirBloco(d.ins, a);
+    });
+    ["editor", "fx"].forEach((id) => {
+      $(id).addEventListener("dragover", (e) => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+      $(id).addEventListener("drop", (e) => {
+        e.preventDefault();
+        let d = {}; try { d = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (x) { return; }
+        const alvo = edit ? edit.addr : sel;
+        if (d.pronta) usarPronta(d.pronta, alvo); else if (d.ins != null) inserirBloco(d.ins, alvo);
+      });
+    });
     document.addEventListener("mouseup", () => {
       if (apontando) { apontando = null; if (edit) edit.input.focus(); }
       if (preenchendo) {
@@ -710,7 +825,7 @@
       ultimaRef = null;
       const v = origem.value;
       if (origem.id === "fx") $("editor").value = v; else $("fx").value = v;
-      if (!$("editor").hidden) $("editor").style.width = Math.max(td(edit.addr).offsetWidth, Math.min(520, (v.length + 4) * 9)) + "px";
+      if (!$("editor").hidden) $("editor").style.width = larguraEditor(td(edit.addr), v) + "px";
       document.querySelectorAll(".ref-apontada").forEach((x) => x.classList.remove("ref-apontada"));
       atualizarAjudas();
     };
