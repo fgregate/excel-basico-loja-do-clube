@@ -3,346 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loja do Clube (ECP) — Exercício Interativo de Excel Básico</title>
+  <title>Loja do Clube — Excel Básico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="exercicio.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 1. HUD SUPERIOR (TEMA ESPORTIVO + EXCEL) -->
-  <header class="topo-hud" id="topo-hud">
-    <div class="hud-marca">
-      <img src="img/escudo-ecp.svg" alt="Escudo do Esporte Clube Planilha" class="hud-logo">
-      <div class="hud-titulo">
-        <h1>LOJA DO CLUBE • ECP</h1>
-        <span>Exercício Autoinstrucional • Excel Básico</span>
+  <!-- ================= PLACAR ================= -->
+  <header class="placar">
+    <div class="placar-marca">
+      <img src="img/escudo-ecp.svg" alt="Escudo do Esporte Clube Planilha" class="escudo">
+      <div>
+        <strong>LOJA DO CLUBE</strong>
+        <span>Excel Básico · Esporte Clube Planilha</span>
       </div>
     </div>
 
-    <div class="hud-status">
-      <div class="aluno-badge" title="Vendedor(a) e turma">
-        <span class="uniforme-dot" id="hud-uniforme-dot" aria-hidden="true"></span>
-        <div class="aluno-texto">
-          <strong id="aluno-nome-display">Não identificado</strong>
-          <span id="aluno-apelido-display">Assistente da Loja</span>
-        </div>
+    <div class="placar-centro" aria-live="polite">
+      <div class="placar-gols" title="Cada missão completa é um gol">
+        <span class="rotulo">GOLS</span>
+        <span id="gols">0</span><span class="de">/6</span>
       </div>
-
-      <div class="tabela-badge" id="tabela-badge" title="Sua posição no ranking de vendedores do mês">
-        <span id="posicao-tabela">📊 10º na tabela de vendedores</span>
+      <div class="placar-pontos" title="Sua nota">
+        <span class="rotulo">PONTOS</span>
+        <span id="pontos">0</span><span class="de">/100</span>
       </div>
-
-      <div class="cronometro-badge" title="Tempo decorrido">
-        <span>⏱️</span>
-        <span id="tempo-cronometro">00:00:00</span>
-      </div>
-
-      <div class="placar-badge" title="Pontuação total (0 a 100)">
-        <span id="placar-pontos">0 / 100 pts</span>
+      <div class="placar-tempo" title="Tempo de jogo">
+        <span class="rotulo">TEMPO</span>
+        <span id="tempo">00:00</span>
       </div>
     </div>
 
-    <div class="hud-botoes">
-      <button class="btn-hud btn-som" id="btn-som" type="button" title="Ativar ou desativar sons (apito e gol)">🔇</button>
-      <button class="btn-hud btn-modelo" id="btn-ver-modelo" type="button" title="Ver prints da planilha resolvida e das fórmulas">📊 Ver Modelo</button>
-      <button class="btn-hud btn-recomecar" id="btn-recomecar" type="button" title="Apagar progresso atual e recomeçar do zero">🔄</button>
-      <button class="btn-hud btn-entregar" id="btn-entregar" type="button" title="Finalizar exercício e enviar resultado ao professor">📤 Entregar</button>
+    <div class="placar-acoes">
+      <span id="jogador" class="jogador" title="Jogador"></span>
+      <button id="btn-som" class="btn-icone" title="Ligar/desligar sons" aria-label="Ligar ou desligar sons">🔇</button>
+      <button id="btn-entregar" class="btn btn-ouro">📤 Entregar</button>
     </div>
   </header>
 
-  <!-- 2. ÁREA DE TRABALHO (3 COLUNAS) -->
-  <main class="area-trabalho">
-
-    <!-- COLUNA 1: RODADAS, PRELEÇÃO (AULA + LAB + QUIZ) E EM CAMPO (PRÁTICA) -->
-    <aside class="coluna-instrucoes">
-      <nav class="seletor-etapas" id="seletor-etapas" aria-label="Rodadas do exercício"></nav>
-
-      <div class="abas-modo">
-        <button class="aba-modo-btn ativa" id="tab-prelecao" type="button" data-modo="prelecao" title="Ler a aula, testar o laboratório e responder o quiz">📢 Preleção</button>
-        <button class="aba-modo-btn" id="tab-campo" type="button" data-modo="campo" title="Praticar montando fórmulas na planilha">⚽ Em campo</button>
-      </div>
-
-      <!-- MODO PRELEÇÃO -->
-      <div class="conteudo-etapa" id="painel-prelecao">
-        <div class="etapa-cabecalho-card">
-          <span class="etapa-badge-topo" id="aula-badge">Preleção • Rodada 1</span>
-          <h2 class="etapa-titulo-texto" id="aula-titulo">Título da aula</h2>
-        </div>
-
-        <div class="aula-texto" id="aula-texto"></div>
-
-        <div class="aula-codigo-box" id="aula-codigo-box">
-          <div class="aula-codigo-topo">
-            <span>FÓRMULA (EXCEL PT-BR)</span>
-            <button class="btn-copiar" id="btn-copiar-aula" type="button" title="Copiar exemplo">📋 Copiar</button>
-          </div>
-          <pre id="aula-codigo-pre"></pre>
-          <div class="aula-rodape-en" id="aula-rodape-en"></div>
-        </div>
-
-        <div id="aula-labs-container" class="aula-labs-container"></div>
-
-        <div class="quiz-box" id="quiz-box">
-          <h4>⚽ Checagem rápida (libera a prática)</h4>
-          <p class="quiz-pergunta" id="quiz-pergunta"></p>
-          <div class="quiz-opcoes" id="quiz-opcoes"></div>
-          <p class="quiz-feedback" id="quiz-feedback"></p>
-        </div>
-
-        <div class="rodape-prelecao">
-          <button class="btn-ir-campo" id="btn-ir-campo" type="button" title="Ir para a prática desta rodada">Ir para Em campo ⚽ →</button>
+  <main class="campo">
+    <!-- ================= PLANILHA ================= -->
+    <section class="area-planilha" aria-label="Planilha">
+      <div class="barra-formula">
+        <div id="caixa-nome" class="caixa-nome" title="Célula selecionada">A1</div>
+        <div class="fx">fx</div>
+        <div class="fx-wrap">
+          <input id="fx" class="fx-input" type="text" spellcheck="false" autocomplete="off" aria-label="Barra de fórmulas">
+          <div id="sintaxe" class="sintaxe" hidden></div>
+          <ul id="autocompletar" class="autocompletar" hidden></ul>
         </div>
       </div>
 
-      <!-- MODO EM CAMPO -->
-      <div class="conteudo-etapa oculto" id="painel-campo">
-        <div class="etapa-cabecalho-card">
-          <span class="etapa-badge-topo" id="etapa-badge">Rodada 1 • 10 pts</span>
-          <h2 class="etapa-titulo-texto" id="etapa-titulo">Título da etapa</h2>
+      <div class="grade-wrap" id="grade-wrap">
+        <table class="grade" id="grade" aria-label="Planilha de vendas"></table>
+        <input id="editor" class="editor-celula" type="text" spellcheck="false" autocomplete="off" hidden aria-label="Editar célula">
+        <div id="alca" class="alca" hidden title="Arraste para baixo (ou dê dois cliques) para copiar a fórmula"></div>
+      </div>
+
+      <div class="rodape-planilha">
+        <div id="var" class="var-box">
+          <span class="var-tag">📺 VAR</span>
+          <span id="var-texto">Clique numa célula amarela e digite uma fórmula começando com <b>=</b>.</span>
         </div>
-
-        <p class="etapa-enunciado" id="etapa-enunciado"></p>
-
-        <!-- Perguntas de arrastar (Etapa 1 e fixação da Etapa 2) -->
-        <div class="secao-guia-card oculto" id="perguntas-card">
-          <h4>🧩 Responda arrastando os blocos</h4>
-          <div id="perguntas-lista" class="perguntas-lista"></div>
-        </div>
-
-        <!-- Área especial da Etapa 6 (digitada) -->
-        <div class="secao-guia-card oculto" id="etapa6-box">
-          <h4>🥅 Disputa de Pênaltis — Digite sua fórmula em L2</h4>
-          <p class="etapa6-info">Copie o modelo abaixo, preencha os espaços <code>____</code> e cole na caixa:</p>
-          <div class="aula-codigo-box">
-            <div class="aula-codigo-topo">
-              <span>Modelo para copiar</span>
-              <button class="btn-copiar" id="btn-copiar-modelo6" type="button" title="Copiar modelo da Etapa 6">📋 Copiar</button>
-            </div>
-            <pre>=SE(PROCV(____;____;____;FALSO)&gt;1000;"____";"____")</pre>
-          </div>
-          <label for="etapa6-input" class="etapa6-label">Fórmula da célula L2:</label>
-          <input type="text" id="etapa6-input" class="etapa6-input" spellcheck="false" placeholder='=SE(PROCV(K2;A2:E11;5;FALSO)>1000;"Campeão!";"Segue treinando")' title="Digite ou cole a fórmula de L2">
-          <div id="etapa6-checks" class="etapa6-checks"></div>
-        </div>
-
-        <div class="secao-guia-card">
-          <h4>📋 Passo a Passo</h4>
-          <ol class="lista-passos" id="etapa-passos"></ol>
-        </div>
-
-        <div class="secao-guia-card">
-          <h4>💡 Dicas do Gerente</h4>
-          <ul class="lista-dicas" id="etapa-dicas"></ul>
+        <div class="atalhos">
+          <span><kbd>Enter</kbd> confirma</span>
+          <span><kbd>Esc</kbd> cancela</span>
+          <span><kbd>F4</kbd> põe <b>$</b></span>
+          <span>Clique em outra célula enquanto digita para usar a referência</span>
         </div>
       </div>
 
-      <div class="rodape-instrucoes oculto" id="rodape-campo">
-        <div class="rodape-botoes">
-          <button class="btn-validar-etapa" id="btn-validar-etapa" type="button" title="Conferir sua resposta nesta rodada">⚽ Validar Etapa</button>
-          <button class="btn-var" id="btn-var" type="button" title="Mostrar quais lacunas estão certas ou erradas (após validar)">📺 Chamar o VAR (3)</button>
-        </div>
-        <div class="etapa-score-resultado" id="etapa-score-resultado">Ainda não validada</div>
-        <div class="var-explicacao oculto" id="var-explicacao"></div>
-      </div>
-    </aside>
-
-    <!-- COLUNA 2: PLANILHA SIMULADA (ESTILO EXCEL) -->
-    <section class="coluna-planilha" aria-label="Planilha simulada do Excel">
-      <!-- Faixa verde topo do Excel -->
-      <div class="excel-ribbon">
-        <div class="excel-ribbon-esq">
-          <span class="excel-icone">X</span>
-          <strong class="excel-arquivo">Vendas_Loja_ECP_2026.xlsx</strong>
-          <span class="excel-etapa-pill" id="excel-etapa-pill">Rodada 1</span>
-        </div>
-        <div class="excel-ribbon-dir">
-          <button class="btn-excel-acao oculto" id="btn-alca-arrastar" type="button" title="Copiar a fórmula desta célula até a linha 11 (alça de preenchimento)">⬇️ Arrastar até a linha 11</button>
-          <button class="btn-excel-toggle" id="btn-ver-formulas" type="button" title="Alternar entre valores calculados e fórmulas (Ctrl+`)">📋 Ver fórmulas</button>
-        </div>
-      </div>
-
-      <!-- Barra de Fórmulas (Caixa de Nome + fx + fórmula ou lacunas) -->
-      <div class="excel-formula-bar">
-        <div class="caixa-nome" id="caixa-nome" title="Caixa de Nome: referência da célula selecionada">B5</div>
-        <div class="fx-icone" title="Barra de Fórmulas">fx</div>
-        <div class="formula-conteudo" id="formula-conteudo" aria-label="Conteúdo ou lacunas da célula selecionada"></div>
-      </div>
-
-      <!-- Balão didático (avisos de fórmula, alça de preenchimento, erros) -->
-      <div class="excel-balao oculto" id="excel-balao" role="status"></div>
-
-      <!-- Grade da Planilha -->
-      <div class="excel-grade-wrap" id="excel-grade-wrap">
-        <table class="excel-grade" id="excel-grade"></table>
-      </div>
-
-      <!-- Rodapé com Abas da Planilha -->
-      <div class="excel-abas-rodape">
-        <div class="excel-abas-lista" id="excel-abas-lista">
-          <button type="button" class="excel-aba ativa" data-aba="Vendas" title="Aba principal de vendas do mês">Vendas</button>
-          <button type="button" class="excel-aba" data-aba="Tabela de Categorias" title="Tabela auxiliar de categorias e comissões para o PROCV">Tabela de Categorias</button>
-        </div>
-        <div class="excel-status-rodape" id="excel-status-rodape">
-          Células com borda tracejada amarela e ✏️ são onde você monta as fórmulas.
-        </div>
+      <div class="narracao" aria-live="polite">
+        <span class="ao-vivo">● AO VIVO</span>
+        <span id="narracao">A bola vai rolar! Escolha uma missão ao lado — a ordem é você quem decide.</span>
       </div>
     </section>
 
-    <!-- COLUNA 3: BANCO DE BLOCOS -->
-    <aside class="coluna-banco">
-      <div class="banco-topo">
-        <div class="banco-titulo-linha">
-          <h3>Banco de Blocos</h3>
-          <span class="banco-contador" id="contador-blocos">0 disponíveis</span>
-        </div>
-        <input type="text" id="campo-busca-blocos" class="campo-busca-blocos" placeholder="🔍 Filtrar blocos (ex: SOMA, E2, FALSO)..." title="Filtrar blocos por texto">
+    <!-- ================= MISSÕES ================= -->
+    <aside class="area-missoes" aria-label="Missões">
+      <div class="missoes-topo">
+        <h2>Missões da rodada</h2>
+        <p>Faça na ordem que quiser. Cada missão completa é um <b>GOL</b>!</p>
       </div>
-
-      <div class="abas-categorias" id="abas-categorias"></div>
-
-      <div class="lista-blocos-disponiveis" id="lista-blocos-disponiveis"></div>
+      <div id="missoes" class="missoes"></div>
     </aside>
   </main>
 
-  <!-- 3. MODAIS -->
+  <!-- ================= MODAIS ================= -->
+  <div id="modal-inicio" class="modal" hidden>
+    <form class="modal-caixa" id="form-inicio">
+      <div class="modal-escudo"><img src="img/escudo-ecp.svg" alt=""></div>
+      <h1>Bem-vindo à Loja do Clube!</h1>
+      <p class="sub">Você foi contratado(a) para fechar a planilha de vendas do mês do <b>Esporte Clube Planilha</b>. Bora?</p>
 
-  <!-- Modal Identificação + Apelido + Cor do Uniforme -->
-  <div class="modal-overlay oculto" id="modal-identificacao">
-    <div class="modal-caixa modal-identificacao-caixa">
-      <div class="modal-topo">
-        <h2>🛒 Bem-vindo à Loja Oficial do Esporte Clube Planilha!</h2>
+      <div class="como-jogar">
+        <div><span>1</span><p>Clique numa <b class="amarelo">célula amarela</b> e digite a fórmula. Toda fórmula começa com <code>=</code></p></div>
+        <div><span>2</span><p>Escolha qualquer <b>missão</b> ao lado. Travou? Abra <b>📖 Como funciona</b> ou peça uma <b>💡 Dica</b></p></div>
+        <div><span>3</span><p>Fez a primeira linha? <b>Arraste o quadradinho verde</b> para copiar a fórmula para baixo</p></div>
       </div>
-      <form id="form-identificacao">
-        <div class="modal-corpo">
-          <div class="intro-box">
-            <img src="img/escudo-ecp.svg" alt="Escudo ECP" class="intro-escudo">
-            <p class="intro-texto">
-              Você foi contratado como <strong>assistente da loja oficial do ECP</strong>! Sua missão é fechar a planilha de vendas do mês usando <strong>Multiplicação, SOMA, SE e PROCV</strong>. Comece em 10º lugar e suba até <strong>🏆 Vendedor do Mês</strong>!
-            </p>
-          </div>
 
-          <div class="form-linha-dupla">
-            <div class="form-grupo">
-              <label for="input-nome-aluno">Seu Nome Completo</label>
-              <input type="text" id="input-nome-aluno" class="form-input" placeholder="Ex: Maria Clara Souza" required autofocus>
-            </div>
-            <div class="form-grupo">
-              <label for="select-turma-aluno">Sua Turma</label>
-              <select id="select-turma-aluno" class="form-select" required></select>
-            </div>
-          </div>
-
-          <div class="form-grupo">
-            <label for="input-apelido-aluno">Seu Cargo / Apelido de Vendedor(a)</label>
-            <input type="text" id="input-apelido-aluno" class="form-input" placeholder="Ex: Camisa 10 do Caixa, Craque do Balcão..." maxlength="36" required>
-          </div>
-
-          <div class="form-grupo">
-            <label>Escolha a Cor do seu Uniforme</label>
-            <div class="grade-uniformes" id="grade-uniformes"></div>
-          </div>
-        </div>
-        <div class="modal-rodape">
-          <button type="submit" class="btn-hud btn-entregar btn-iniciar-grande">⚽ Vestir o Uniforme e Começar!</button>
-        </div>
-      </form>
-    </div>
+      <label for="in-nome">Nome completo</label>
+      <input id="in-nome" type="text" required placeholder="Ex.: Ana Souza" autocomplete="name">
+      <label for="in-turma">Turma</label>
+      <select id="in-turma" required></select>
+      <button type="submit" class="btn btn-ouro btn-grande">⚽ Começar o jogo</button>
+    </form>
   </div>
 
-  <!-- Modal Ver Modelo (2 abas: Resolvida e Fórmulas) -->
-  <div class="modal-overlay oculto" id="modal-modelo">
-    <div class="modal-caixa modal-modelo-tamanho">
-      <div class="modal-topo">
-        <h2>📊 Modelo de Referência — Planilha Resolvida</h2>
-        <button class="modal-fechar-btn" type="button" data-fecha-modal="modal-modelo" title="Fechar">&times;</button>
-      </div>
-      <div class="modelo-abas">
-        <button class="modelo-aba ativa" type="button" data-modelo="planilha-resolvida">💵 Planilha com Resultados</button>
-        <button class="modelo-aba" type="button" data-modelo="planilha-formulas">📋 Modo "Ver Fórmulas"</button>
-      </div>
-      <div class="modal-corpo modelo-corpo">
-        <img id="img-modelo-atual" src="modelo/planilha-resolvida.png" alt="Modelo de referência da planilha" class="img-modelo-preview">
-      </div>
-      <div class="modal-rodape">
-        <button class="btn-hud btn-modelo" type="button" data-fecha-modal="modal-modelo">Fechar</button>
+  <div id="modal-gol" class="gol" hidden aria-live="assertive">
+    <div class="gol-texto">GOOOOL!</div>
+    <div id="gol-sub" class="gol-sub"></div>
+  </div>
+
+  <div id="modal-entrega" class="modal" hidden>
+    <div class="modal-caixa largo">
+      <h1 id="entrega-titulo">Fim de jogo!</h1>
+      <p id="entrega-sub" class="sub"></p>
+      <table class="tabela-resumo" id="entrega-tabela"></table>
+      <p id="entrega-status" class="status"></p>
+      <div class="modal-botoes">
+        <button id="btn-voltar" class="btn">↩ Voltar e continuar</button>
+        <button id="btn-confirmar" class="btn btn-ouro">📤 Confirmar entrega</button>
+        <button id="btn-comprovante" class="btn" hidden>⬇️ Baixar comprovante</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Comprovante / Vendedor do Mês -->
-  <div class="modal-overlay oculto" id="modal-comprovante">
-    <div class="modal-caixa modal-final-caixa">
-      <div class="modal-topo">
-        <h2 id="final-titulo">🏆 VENDEDOR DO MÊS!</h2>
-        <button class="modal-fechar-btn" type="button" data-fecha-modal="modal-comprovante" title="Fechar">&times;</button>
-      </div>
-      <div class="modal-corpo">
-        <div class="final-banner" id="final-banner">
-          <div class="final-taca">🏆</div>
-          <h3 id="final-subtitulo">Fechamento de caixa concluído!</h3>
-          <p id="final-posicao-texto"></p>
-        </div>
+  <canvas id="confete" class="confete"></canvas>
+  <div id="toast" class="toast" hidden></div>
 
-        <table class="tabela-comprovante">
-          <tr><td>Aluno(a):</td><td id="comp-nome">---</td></tr>
-          <tr><td>Turma:</td><td id="comp-turma">---</td></tr>
-          <tr><td>Apelido:</td><td id="comp-apelido">---</td></tr>
-          <tr><td>Nota Final:</td><td id="comp-nota" class="comp-nota">---</td></tr>
-          <tr><td>Tempo total:</td><td id="comp-tempo">---</td></tr>
-          <tr><td>VARs utilizados:</td><td id="comp-vars">---</td></tr>
-          <tr><td>Data/Hora:</td><td id="comp-data">---</td></tr>
-          <tr><td>Protocolo:</td><td id="comp-hash" class="comp-hash">---</td></tr>
-        </table>
-
-        <div id="comp-resumo-etapas" class="comp-resumo-etapas"></div>
-        <p id="comp-status-envio" class="comp-status-envio"></p>
-
-        <div class="bonus-excel-box">
-          <strong>📊 Bônus: Agora no Excel de verdade!</strong>
-          <p>Quer treinar refazendo as fórmulas no Excel ou no Google Planilhas? Baixe a tabela de vendas em branco:</p>
-          <button class="btn-hud btn-csv-branco" type="button" id="btn-baixar-csv-branco" title="Baixar planilha de vendas em branco (.csv)">⬇️ Baixar a planilha em branco (.csv)</button>
-        </div>
-      </div>
-      <div class="modal-rodape">
-        <button class="btn-hud btn-entregar" type="button" id="btn-baixar-comprovante" title="Salvar comprovante em arquivo de texto">💾 Baixar Comprovante (.txt)</button>
-        <button class="btn-hud btn-modelo" type="button" data-fecha-modal="modal-comprovante">Continuar revisando</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Overlay de Gol (100% na etapa) -->
-  <div class="gol-overlay oculto" id="gol-overlay" aria-live="polite">
-    <div class="gol-cartao">
-      <div class="gol-bola">⚽</div>
-      <div class="gol-texto">GOOOOL!</div>
-      <p class="gol-narrador" id="gol-narrador"></p>
-    </div>
-  </div>
-
-  <!-- Modal Strike (só se antiCola=true) -->
-  <div class="modal-overlay oculto" id="modal-strike">
-    <div class="modal-caixa modal-strike">
-      <div class="modal-corpo">
-        <div style="font-size:44px">🟨</div>
-        <h2 style="color:#ffd60a;margin:8px 0">Cartão Amarelo — Saída Detectada</h2>
-        <p id="strike-modal-desc">Evite sair da aba do exercício (saídas registradas: 0).</p>
-      </div>
-      <div class="modal-rodape" style="justify-content:center">
-        <button class="btn-hud btn-entregar" type="button" data-fecha-modal="modal-strike">Voltar ao Jogo</button>
-      </div>
-    </div>
-  </div>
-
-  <canvas id="confete-canvas" class="confete-canvas"></canvas>
-
-  <!-- SCRIPTS (sem framework, sem build, sem fetch local) -->
-  <script src="js/formulas.js"></script>
-  <script src="js/etapas.js"></script>
-  <script src="js/gabarito.dat.js"></script>
-  <script src="js/laboratorio.js"></script>
-  <script src="js/planilha.js"></script>
-  <script src="js/exercicio.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/correcao.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

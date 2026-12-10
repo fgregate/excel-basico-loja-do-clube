@@ -1,3 +1,0 @@
-/* gerado automaticamente - não editar */
-const GAB={"s":{"e1_q1":["fc0luu"],"e1_q2":["1pcn88d"],"e1_q3":["15jfak3"],"e1_q4":["r7mae0"],"e2_eq":["ffev5u"],"e2_op":["13kjnr4"],"e2_fix":["1nfsdkm"],"e3_fn":["q442y8"],"e3_int":["1w53g03"],"e4_teste":["1ngaili"],"e4_verd":["1a6yi00"],"e4_falso":["1mtjj8n"],"e4_h_teste":["3oetjb"],"e4_h_verd":["x3ehr3"],"e4_h_falso":["1auqgjx"],"e5_val":["1qkr18r"],"e5_tab":["168o57v"],"e5_col":["1jzg84x"],"e5_exato":["684zee"],"e5_i_val":["66rd3z"],"e5_i_tab":["l80rvj"],"e5_i_col":["gbzf69"],"e5_i_exato":["nqz3n6"]},"g":{"g_e2_mult":[["gwpjfv"],["1662xdi"]]}};
-if (typeof module !== 'undefined') module.exports = GAB;
