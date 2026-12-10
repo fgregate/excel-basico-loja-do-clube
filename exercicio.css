@@ -1,0 +1,1043 @@
+/* ==========================================================================
+   LOJA DO CLUBE (ECP) — ESTILOS DA INTERFACE (EXCEL + ESPORTIVO)
+   Visual limpo de escritório na planilha e tema esportivo no HUD.
+   ========================================================================== */
+
+:root {
+  --bg-app: #f1f5f9;
+  --bg-painel: #ffffff;
+  --bg-suave: #f8fafc;
+  --borda: #cbd5e1;
+  --borda-suave: #e2e8f0;
+
+  --excel-verde: #1d6f42;
+  --excel-verde-escuro: #14532d;
+  --excel-verde-claro: #e6f4ea;
+  --excel-grid: #d4d4d4;
+  --excel-header: #f3f4f6;
+
+  /* Cores do uniforme escolhido pelo aluno (sobrescritas via JS) */
+  --uni-c1: #1d6f42;
+  --uni-c2: #4ade80;
+  --uni-badge: #14532d;
+
+  --amarelo: #ffd60a;
+  --amarelo-escuro: #b45309;
+  --verde-ok: #16a34a;
+  --vermelho: #dc2626;
+  --azul: #0284c7;
+
+  --texto: #0f172a;
+  --texto-medio: #334155;
+  --texto-suave: #64748b;
+
+  --fonte-principal: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --fonte-codigo: 'Fira Code', 'Consolas', 'Courier New', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--fonte-principal);
+  background: var(--bg-app);
+  color: var(--texto);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.oculto { display: none !important; }
+
+/* ==========================================================================
+   1. HUD SUPERIOR (ESPORTIVO)
+   ========================================================================== */
+.topo-hud {
+  height: 60px;
+  background: linear-gradient(90deg, #0b1f14 0%, var(--uni-badge) 55%, #0b1f14 100%);
+  border-bottom: 3px solid var(--uni-c2);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.hud-marca { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.hud-logo { width: 36px; height: 40px; flex-shrink: 0; }
+.hud-titulo h1 { font-size: 13.5px; font-weight: 800; letter-spacing: 0.5px; color: #fff; white-space: nowrap; }
+.hud-titulo span { font-size: 10.5px; color: var(--amarelo); display: block; white-space: nowrap; }
+
+.hud-status { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+
+.aluno-badge {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--uni-c2);
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 210px;
+}
+.uniforme-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--uni-c1);
+  border: 2px solid #fff;
+  flex-shrink: 0;
+}
+.aluno-texto { min-width: 0; line-height: 1.15; }
+.aluno-texto strong { display: block; font-size: 11.5px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aluno-texto span { display: block; font-size: 10px; color: var(--amarelo); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tabela-badge {
+  background: rgba(255, 214, 10, 0.14);
+  border: 1px solid rgba(255, 214, 10, 0.45);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fef08a;
+  white-space: nowrap;
+  transition: transform 0.25s;
+}
+.tabela-badge.subiu { transform: scale(1.08); background: rgba(34, 197, 94, 0.3); border-color: #4ade80; color: #fff; }
+
+.cronometro-badge {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-family: var(--fonte-codigo);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.placar-badge {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid #4ade80;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #86efac;
+  white-space: nowrap;
+}
+
+.hud-botoes { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.btn-hud {
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: filter 0.15s, transform 0.1s;
+}
+.btn-hud:hover { filter: brightness(1.15); }
+.btn-hud:active { transform: translateY(1px); }
+.btn-entregar { background: var(--amarelo); color: #0b1f14; border-color: var(--amarelo); }
+.btn-modelo { background: #1e293b; color: #f8fafc; border-color: #475569; }
+.btn-som, .btn-recomecar { padding: 6px 9px; }
+
+/* ==========================================================================
+   2. LAYOUT DE 3 COLUNAS (OTIMIZADO PARA >=1280px e 1366x768)
+   ========================================================================== */
+.area-trabalho {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 335px minmax(560px, 1fr) 265px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   COLUNA 1: INSTRUÇÕES / PRELEÇÃO / EM CAMPO
+   ========================================================================== */
+.coluna-instrucoes {
+  background: var(--bg-painel);
+  border-right: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.seletor-etapas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 8px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--borda-suave);
+  flex-shrink: 0;
+}
+
+.btn-etapa-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 7px;
+  border: 1px solid var(--borda);
+  background: #fff;
+  color: var(--texto-medio);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-etapa-tab:hover { border-color: var(--uni-c1); }
+.btn-etapa-tab.ativa {
+  background: var(--uni-c1);
+  color: #fff;
+  border-color: var(--uni-c1);
+}
+.etapa-bola {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #cbd5e1;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.btn-etapa-tab.parcial .etapa-bola { background: #facc15; }
+.btn-etapa-tab.concluida .etapa-bola { background: #22c55e; }
+.etapa-pontos-tab { font-size: 9.5px; opacity: 0.85; font-weight: 600; }
+
+.abas-modo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--borda);
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+.aba-modo-btn {
+  padding: 9px 6px;
+  border: none;
+  background: transparent;
+  color: var(--texto-medio);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.aba-modo-btn.ativa {
+  background: #fff;
+  color: var(--uni-c1);
+  border-bottom-color: var(--uni-c1);
+}
+
+.conteudo-etapa {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.etapa-cabecalho-card {
+  background: linear-gradient(135deg, var(--excel-verde-claro), #f8fafc);
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid var(--uni-c1);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.etapa-badge-topo {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--excel-verde);
+}
+.etapa-titulo-texto { font-size: 14px; font-weight: 800; color: var(--texto); margin-top: 2px; line-height: 1.25; }
+
+.aula-texto { font-size: 12.5px; line-height: 1.55; color: var(--texto-medio); display: flex; flex-direction: column; gap: 7px; }
+.aula-texto code {
+  font-family: var(--fonte-codigo);
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 11.5px;
+}
+
+.aula-codigo-box {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.aula-codigo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: #1e293b;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.btn-copiar {
+  background: #334155;
+  color: #f8fafc;
+  border: none;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-copiar:hover { background: #475569; }
+.aula-codigo-box pre {
+  padding: 9px 10px;
+  font-family: var(--fonte-codigo);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-x: auto;
+  color: #a7f3d0;
+  white-space: pre-wrap;
+}
+.aula-rodape-en {
+  padding: 6px 10px;
+  background: #172554;
+  color: #bfdbfe;
+  font-size: 10.5px;
+  border-top: 1px solid #1e3a8a;
+}
+
+/* Laboratórios interativos */
+.aula-labs-container { display: flex; flex-direction: column; gap: 8px; }
+.lab-card {
+  background: #f8fafc;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 12px;
+}
+.lab-topo { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.lab-topo strong { font-size: 11.5px; color: var(--excel-verde-escuro); }
+.lab-topo code { font-family: var(--fonte-codigo); font-size: 10.5px; background: #e2e8f0; padding: 1px 5px; border-radius: 4px; }
+.lab-caixa-nome {
+  background: #fff;
+  border: 1px solid var(--excel-verde);
+  color: var(--excel-verde-escuro);
+  font-family: var(--fonte-codigo);
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.lab-desc { font-size: 11px; color: var(--texto-suave); margin-bottom: 6px; }
+.lab-grid { width: 100%; border-collapse: collapse; font-size: 11px; user-select: none; background: #fff; }
+.lab-grid th, .lab-grid td { border: 1px solid #cbd5e1; padding: 3px 5px; text-align: center; }
+.lab-grid th { background: #e2e8f0; font-weight: 700; color: #334155; }
+.lab-grid td { cursor: pointer; }
+.lab-grid td.sel { background: #bbf7d0; color: #064e3b; font-weight: 700; }
+.lab-grid tr.fora-range td { opacity: 0.35; text-decoration: line-through; background: #fee2e2; }
+.lab-grid td.match-chave { background: #fef08a; font-weight: 700; }
+.lab-grid td.match-alvo { background: #86efac; font-weight: 700; }
+
+.lab-mult-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.lab-fx { font-family: var(--fonte-codigo); font-weight: 700; color: var(--excel-verde); }
+.lab-num-in, .lab-sel-in {
+  padding: 3px 5px; border: 1px solid var(--borda); border-radius: 5px;
+  font-family: var(--fonte-codigo); font-size: 11.5px; background: #fff;
+}
+.lab-num-in { width: 56px; }
+.lab-seta { font-weight: 700; color: var(--texto-suave); }
+.lab-res { font-family: var(--fonte-codigo); font-weight: 800; padding: 3px 7px; border-radius: 5px; background: #e2e8f0; }
+.lab-res.ok { background: #dcfce7; color: #166534; }
+.lab-res.erro { background: #fee2e2; color: #991b1b; }
+.lab-msg { font-size: 11px; color: var(--texto-medio); margin-top: 6px; }
+
+.lab-soma-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 11.5px; }
+.lab-soma-ctrl input[type=range] { flex: 1; accent-color: var(--excel-verde); }
+.lab-soma-cells { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.lab-pill { font-family: var(--fonte-codigo); font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #e2e8f0; color: #64748b; }
+.lab-pill.on { background: #dcfce7; color: #166534; border: 1px solid #86efac; font-weight: 700; }
+.lab-soma-total { font-size: 12px; color: var(--excel-verde-escuro); }
+
+.lab-se-status { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.lab-se-badge { font-family: var(--fonte-codigo); font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
+.lab-se-badge.ok { background: #dcfce7; color: #166534; }
+.lab-se-badge.no { background: #fee2e2; color: #991b1b; }
+.lab-se-out { font-weight: 700; font-size: 12px; color: var(--texto); }
+
+.lab-procv-ctrl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 11px; }
+.btn-lab-mini {
+  background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+  border-radius: 5px; padding: 3px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+}
+
+/* Quiz */
+.quiz-box {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 10px;
+}
+.quiz-box h4 { font-size: 12px; color: #92400e; margin-bottom: 5px; }
+.quiz-pergunta { font-size: 12px; font-weight: 600; color: var(--texto); margin-bottom: 7px; }
+.quiz-opcoes { display: flex; flex-direction: column; gap: 5px; }
+.quiz-opcao-btn {
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid #d97706;
+  background: #fff;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.quiz-opcao-btn:hover { background: #fef3c7; }
+.quiz-opcao-btn.certa { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+.quiz-opcao-btn.errada { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.quiz-feedback { font-size: 11.5px; font-weight: 700; margin-top: 6px; min-height: 16px; }
+
+.rodape-prelecao { margin-top: 4px; }
+.btn-ir-campo {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--excel-verde);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-ir-campo:hover { filter: brightness(1.08); }
+
+/* Em Campo */
+.etapa-enunciado { font-size: 12.5px; line-height: 1.5; color: var(--texto-medio); }
+.secao-guia-card {
+  background: #f8fafc;
+  border: 1px solid var(--borda-suave);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.secao-guia-card h4 { font-size: 12px; color: var(--excel-verde-escuro); margin-bottom: 6px; }
+.lista-passos, .lista-dicas { padding-left: 18px; font-size: 12px; line-height: 1.45; color: var(--texto-medio); display: flex; flex-direction: column; gap: 4px; }
+
+/* Perguntas de arrastar */
+.perguntas-lista { display: flex; flex-direction: column; gap: 8px; }
+.pergunta-item {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  padding: 7px 9px;
+}
+.pergunta-item p { font-size: 11.5px; font-weight: 600; color: var(--texto); margin-bottom: 5px; }
+
+/* Etapa 6 digitada */
+.etapa6-info { font-size: 11.5px; color: var(--texto-medio); margin-bottom: 6px; }
+.etapa6-label { display: block; font-size: 11.5px; font-weight: 700; margin: 8px 0 4px; color: var(--texto); }
+.etapa6-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--excel-verde);
+  border-radius: 7px;
+  font-family: var(--fonte-codigo);
+  font-size: 12px;
+  color: #0f172a;
+  background: #fff;
+}
+.etapa6-checks { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 11.5px; }
+.etapa6-check-item { padding: 4px 8px; border-radius: 5px; background: #e2e8f0; color: var(--texto-medio); }
+.etapa6-check-item.ok { background: #dcfce7; color: #166534; font-weight: 700; }
+.etapa6-check-item.erro { background: #fee2e2; color: #991b1b; }
+
+/* Rodapé Em Campo */
+.rodape-instrucoes {
+  padding: 10px 12px;
+  border-top: 1px solid var(--borda);
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+.rodape-botoes { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.btn-validar-etapa {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--excel-verde);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-validar-etapa:hover { filter: brightness(1.08); }
+.btn-var {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #d97706;
+  background: #fef3c7;
+  color: #92400e;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-var:disabled { opacity: 0.5; cursor: not-allowed; }
+.etapa-score-resultado { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--texto-medio); text-align: center; }
+.etapa-score-resultado.ok { color: #15803d; }
+.etapa-score-resultado.parcial { color: #b45309; }
+.var-explicacao {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   COLUNA 2: PLANILHA SIMULADA (ESTILO EXCEL)
+   ========================================================================== */
+.coluna-planilha {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+  border-right: 1px solid var(--borda);
+}
+
+.excel-ribbon {
+  background: var(--excel-verde);
+  color: #fff;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.excel-ribbon-esq { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.excel-icone {
+  width: 24px; height: 24px; border-radius: 4px;
+  background: #fff; color: var(--excel-verde);
+  font-weight: 900; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.excel-arquivo { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.excel-etapa-pill {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.excel-ribbon-dir { display: flex; align-items: center; gap: 6px; }
+.btn-excel-acao {
+  background: var(--amarelo);
+  color: #0b1f14;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  animation: pulso-alca 1.6s infinite;
+}
+@keyframes pulso-alca {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.btn-excel-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-excel-toggle.ativo { background: #fff; color: var(--excel-verde); }
+
+/* Barra de Fórmulas */
+.excel-formula-bar {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 8px;
+  gap: 8px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--borda);
+  flex-shrink: 0;
+}
+.caixa-nome {
+  min-width: 60px;
+  text-align: center;
+  padding: 5px 8px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  font-family: var(--fonte-codigo);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--excel-verde-escuro);
+}
+.fx-icone {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--excel-verde);
+  padding: 0 4px;
+  user-select: none;
+}
+.formula-conteudo {
+  flex: 1;
+  min-height: 32px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-family: var(--fonte-codigo);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--texto);
+}
+.formula-texto-fixo { font-weight: 700; color: #0f172a; }
+
+/* Lacunas (slots) na barra de fórmulas e nas perguntas */
+.slot-lacuna {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 2px dashed #d97706;
+  background: #fef9c3;
+  color: #92400e;
+  font-family: var(--fonte-codigo);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.slot-lacuna:hover, .slot-lacuna.drag-over { background: #fde047; border-color: #b45309; }
+.slot-lacuna.selecionado { border-style: solid; border-color: var(--azul); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25); }
+.slot-lacuna.preenchido {
+  border-style: solid;
+  border-color: var(--excel-verde);
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 700;
+}
+.slot-lacuna.var-certo { border-color: #16a34a; background: #bbf7d0; color: #14532d; }
+.slot-lacuna.var-errado { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+.slot-limpar {
+  background: none; border: none; color: inherit; font-weight: 800;
+  cursor: pointer; font-size: 13px; padding: 0 2px; opacity: 0.7;
+}
+.slot-limpar:hover { opacity: 1; }
+
+/* Balão didático */
+.excel-balao {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1e40af;
+  border-bottom: 1px solid #bfdbfe;
+  flex-shrink: 0;
+}
+.excel-balao.aviso { background: #fffbeb; color: #92400e; border-bottom-color: #fde68a; }
+.excel-balao.erro { background: #fef2f2; color: #991b1b; border-bottom-color: #fecaca; }
+.excel-balao.sucesso { background: #f0fdf4; color: #166534; border-bottom-color: #bbf7d0; }
+
+/* Grade da Planilha */
+.excel-grade-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+  position: relative;
+}
+.excel-grade {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12px;
+}
+.excel-grade th {
+  background: var(--excel-header);
+  color: #374151;
+  font-weight: 700;
+  border: 1px solid var(--excel-grid);
+  padding: 5px 8px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  user-select: none;
+}
+.excel-grade th.row-hdr {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 34px;
+  min-width: 34px;
+}
+.excel-grade th.corner-hdr {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 34px;
+}
+.excel-grade th.hdr-ativo { background: #d1fae5; color: var(--excel-verde-escuro); }
+
+.excel-grade td {
+  border: 1px solid var(--excel-grid);
+  padding: 5px 8px;
+  height: 29px;
+  min-width: 82px;
+  max-width: 195px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: cell;
+  position: relative;
+  background: #fff;
+  color: #111827;
+}
+.excel-grade td.cel-cabecalho {
+  background: #e6f4ea;
+  font-weight: 700;
+  color: #14532d;
+  border-bottom: 2px solid var(--excel-verde);
+}
+.excel-grade td.cel-total-label {
+  background: #f1f5f9;
+  font-weight: 800;
+  color: #0f172a;
+}
+.excel-grade td.cel-num { text-align: right; font-family: var(--fonte-codigo); font-size: 11.5px; }
+.excel-grade td.cel-formula-modo { font-family: var(--fonte-codigo); font-size: 11px; color: #1e40af; text-align: left; }
+.excel-grade td.cel-erro { background: #fee2e2; color: #991b1b; font-weight: 800; font-family: var(--fonte-codigo); text-align: center; }
+
+/* Células de exercício (borda tracejada amarela + ícone ✏️) */
+.excel-grade td.cel-exercicio {
+  border: 2px dashed #eab308;
+  background: #fefce8;
+}
+.excel-grade td.cel-exercicio::after {
+  content: "✏️";
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 10px;
+  pointer-events: none;
+}
+.excel-grade td.cel-exercicio.cel-preenchida {
+  background: #f0fdf4;
+  border-color: #22c55e;
+}
+.excel-grade td.cel-copiada {
+  background: #f0fdf4;
+  animation: flash-alca 0.6s ease;
+}
+@keyframes flash-alca {
+  0% { background: #fde047; }
+  100% { background: #f0fdf4; }
+}
+
+.excel-grade td.cel-selecionada {
+  outline: 2px solid var(--excel-verde);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* Quadradinho da Alça de Preenchimento no canto inferior direito */
+.alca-quadradinho {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 9px;
+  height: 9px;
+  background: var(--excel-verde);
+  border: 1.5px solid #fff;
+  cursor: crosshair;
+  z-index: 4;
+}
+
+/* Select dentro da célula K2 (Etapa 6) */
+.select-k2 {
+  width: 100%;
+  border: 1px solid var(--excel-verde);
+  border-radius: 4px;
+  background: #fef9c3;
+  font-family: var(--fonte-codigo);
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 1px 4px;
+  color: #0f172a;
+}
+
+/* Rodapé com Abas */
+.excel-abas-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #e2e8f0;
+  border-top: 1px solid var(--borda);
+  padding: 4px 10px 0;
+  flex-shrink: 0;
+}
+.excel-abas-lista { display: flex; gap: 4px; }
+.excel-aba {
+  padding: 6px 14px;
+  border: 1px solid var(--borda);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: #cbd5e1;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.excel-aba.ativa {
+  background: #fff;
+  color: var(--excel-verde);
+  border-top: 2px solid var(--excel-verde);
+}
+.excel-status-rodape { font-size: 11px; color: #475569; padding-bottom: 4px; }
+
+/* ==========================================================================
+   COLUNA 3: BANCO DE BLOCOS
+   ========================================================================== */
+.coluna-banco {
+  background: var(--bg-painel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.banco-topo { padding: 10px; border-bottom: 1px solid var(--borda-suave); flex-shrink: 0; }
+.banco-titulo-linha { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.banco-titulo-linha h3 { font-size: 13px; font-weight: 800; color: var(--texto); }
+.banco-contador { font-size: 11px; font-weight: 700; color: var(--excel-verde); }
+.campo-busca-blocos {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.abas-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--borda-suave);
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+.cat-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: #fff;
+  color: var(--texto-medio);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cat-pill.ativa { background: var(--uni-c1); color: #fff; border-color: var(--uni-c1); }
+
+.lista-blocos-disponiveis {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bloco-item {
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid #94a3b8;
+  border-left: 4px solid var(--excel-verde);
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--fonte-codigo);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+  word-break: break-word;
+}
+.bloco-item:hover { background: #ecfdf5; border-color: var(--excel-verde); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+.bloco-item:active { cursor: grabbing; transform: scale(0.98); }
+.banco-vazio { text-align: center; color: var(--texto-suave); font-size: 12px; padding: 18px 8px; }
+
+/* ==========================================================================
+   MODAIS, GOL E CONFETE
+   ========================================================================== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  z-index: 500;
+}
+.modal-caixa {
+  background: #fff;
+  color: var(--texto);
+  border-radius: 12px;
+  border-top: 5px solid var(--uni-c1);
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.modal-modelo-tamanho { max-width: 960px; }
+.modal-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--borda-suave);
+}
+.modal-topo h2 { font-size: 16px; font-weight: 800; color: var(--excel-verde-escuro); }
+.modal-fechar-btn {
+  background: none; border: none; font-size: 24px; line-height: 1;
+  color: var(--texto-suave); cursor: pointer;
+}
+.modal-corpo { padding: 16px 18px; overflow-y: auto; }
+.modal-rodape {
+  padding: 12px 18px;
+  background: #f8fafc;
+  border-top: 1px solid var(--borda-suave);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+
+.intro-box { display: flex; align-items: center; gap: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 9px; padding: 10px 12px; margin-bottom: 14px; }
+.intro-escudo { width: 48px; height: 54px; flex-shrink: 0; }
+.intro-texto { font-size: 12.5px; line-height: 1.45; color: var(--texto-medio); }
+
+.form-linha-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grupo { margin-bottom: 12px; }
+.form-grupo label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--texto); }
+.form-input, .form-select {
+  width: 100%; padding: 8px 10px; border-radius: 7px;
+  border: 1px solid var(--borda); font-family: inherit; font-size: 13px;
+}
+
+.grade-uniformes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.uniforme-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 9px 6px; border-radius: 9px; border: 2px solid var(--borda);
+  background: #fff; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; color: var(--texto);
+}
+.uniforme-btn.selecionado { border-color: var(--excel-verde); background: #f0fdf4; box-shadow: 0 0 0 2px rgba(29, 111, 66, 0.25); }
+.uniforme-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.15); }
+.btn-iniciar-grande { width: 100%; justify-content: center; padding: 11px; font-size: 14px; }
+
+/* Modelo */
+.modelo-abas { display: flex; gap: 6px; padding: 10px 18px 0; background: #f8fafc; border-bottom: 1px solid var(--borda-suave); }
+.modelo-aba {
+  padding: 7px 14px; border: 1px solid var(--borda); border-bottom: none;
+  border-radius: 7px 7px 0 0; background: #e2e8f0; color: var(--texto-medio);
+  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.modelo-aba.ativa { background: #fff; color: var(--excel-verde); border-top: 2px solid var(--excel-verde); }
+.modelo-corpo { text-align: center; background: #f1f5f9; }
+.img-modelo-preview { max-width: 100%; border-radius: 8px; border: 1px solid var(--borda); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+
+/* Comprovante */
+.final-banner {
+  text-align: center; background: linear-gradient(135deg, #0b1f14, #14532d);
+  color: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px;
+}
+.final-taca { font-size: 36px; }
+.final-banner h3 { color: var(--amarelo); font-size: 17px; }
+.final-banner p { font-size: 12.5px; color: #d1fae5; margin-top: 3px; }
+.tabela-comprovante { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 10px; }
+.tabela-comprovante td { padding: 5px 8px; border-bottom: 1px solid var(--borda-suave); }
+.tabela-comprovante td:first-child { font-weight: 700; color: var(--texto-suave); width: 135px; }
+.comp-nota { font-weight: 800; color: var(--excel-verde); font-size: 14px; }
+.comp-hash { font-family: var(--fonte-codigo); font-weight: 700; }
+.comp-resumo-etapas { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.res-et-pill { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #f1f5f9; border: 1px solid var(--borda); }
+.comp-status-envio { font-size: 12px; font-weight: 600; color: var(--excel-verde-escuro); margin-bottom: 10px; }
+
+.bonus-excel-box {
+  background: #f0fdf4;
+  border: 1px dashed var(--excel-verde);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.bonus-excel-box p { margin: 4px 0 8px; color: var(--texto-medio); }
+.btn-csv-branco { background: var(--excel-verde); color: #fff; border-color: var(--excel-verde); }
+
+/* Gol overlay */
+.gol-overlay {
+  position: fixed; inset: 0;
+  background: rgba(11, 31, 20, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 800;
+  pointer-events: none;
+}
+.gol-cartao {
+  background: linear-gradient(135deg, #14532d, #0b1f14);
+  border: 3px solid var(--amarelo);
+  border-radius: 16px;
+  padding: 26px 36px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.gol-bola { font-size: 46px; }
+.gol-texto { font-size: 36px; font-weight: 800; color: var(--amarelo); letter-spacing: 2px; }
+.gol-narrador { font-size: 14px; color: #d1fae5; margin-top: 4px; }
+
+.confete-canvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 900;
+}

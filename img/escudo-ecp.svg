@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 136" role="img" aria-label="Escudo do Esporte Clube Planilha (ECP)">
+  <defs>
+    <linearGradient id="ecpGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d6f42"/>
+      <stop offset="100%" stop-color="#0f3d24"/>
+    </linearGradient>
+    <linearGradient id="ecpGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe566"/>
+      <stop offset="100%" stop-color="#d4a017"/>
+    </linearGradient>
+  </defs>
+  <!-- Contorno dourado do escudo -->
+  <path d="M60 4 L110 20 L110 68 C110 100 84 120 60 132 C36 120 10 100 10 68 L10 20 Z" fill="url(#ecpGold)"/>
+  <!-- Fundo verde Excel -->
+  <path d="M60 10 L104 24 L104 68 C104 96 81 114 60 125 C39 114 16 96 16 68 L16 24 Z" fill="url(#ecpGrad)"/>
+  <!-- Grade sutil de planilha no fundo -->
+  <g stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5">
+    <line x1="22" y1="54" x2="98" y2="54"/>
+    <line x1="22" y1="74" x2="98" y2="74"/>
+    <line x1="28" y1="94" x2="92" y2="94"/>
+    <line x1="42" y1="42" x2="42" y2="112"/>
+    <line x1="78" y1="42" x2="78" y2="112"/>
+  </g>
+  <!-- Faixa superior com sigla ECP -->
+  <path d="M16 24 L60 10 L104 24 L104 44 L16 44 Z" fill="#0b2818"/>
+  <text x="60" y="36" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="18" fill="#ffd60a" letter-spacing="2">ECP</text>
+  <!-- Bola estilizada + ícone fx no centro -->
+  <circle cx="60" cy="78" r="22" fill="#ffffff" stroke="#ffd60a" stroke-width="3"/>
+  <text x="60" y="85" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="22" fill="#1d6f42">fx</text>
+  <!-- Estrela no topo -->
+  <polygon points="60,12 62.5,18 69,18 63.8,21.8 65.8,28 60,24.2 54.2,28 56.2,21.8 51,18 57.5,18" fill="#ffd60a" opacity="0.0"/>
+  <text x="60" y="114" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#d1fae5" letter-spacing="1">PLANILHA FC</text>
+</svg>
